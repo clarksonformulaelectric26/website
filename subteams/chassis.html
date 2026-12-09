@@ -32,13 +32,64 @@
     </nav>
   </header>
 
+  <!-- Text still to write is kept in hidden comments below; fill each in with real,
+       team-confirmed content and un-comment it. See docs/SUBTEAM_PAGE_TEMPLATE.md.
+       Once there is a real photo, switch the hero to the "has-image" pattern from that doc. -->
   <section class="subteam-hero">
+    <span class="hero-tag">CH &middot; 03</span>
     <h1>Chassis</h1>
-    <p>Subteam page &mdash; content coming soon.</p>
+    <!-- <p>[One-line tagline &mdash; what the Chassis subteam is responsible for.]</p> -->
   </section>
 
+  <div class="content-section">
+    <!-- <p>[Intro paragraph: what the Chassis subteam designs and builds, how the frame is made,
+      and how its work ties into the rest of the car.]</p> -->
+    <p>Subteam lead: <a href="../leads/lead-ryan-withers.html">Ryan Withers</a>.</p>
+  </div>
+
+  <div class="content-section">
+    <div class="section-header">
+      <h2>The 2026 Chassis</h2>
+      <span class="rev-tag rev-tag--current">2026 &middot; In Development</span>
+    </div>
+
+    <dl class="spec-sheet">
+      <div><dt>Frame Type</dt><dd>Spaceframe</dd></div>
+      <div><dt>Material</dt><dd>4130 Alloy Steel</dd></div>
+      <div><dt>Frame Mass</dt><dd>98.2 lb</dd></div>
+      <!-- <div><dt>Torsional Stiffness</dt><dd>[TBD]</dd></div> -->
+    </dl>
+
+    <!-- <p>[What the team is focused on right now for the 2026 chassis.]</p> -->
+
+    <figure class="media-plate">
+      <img src="../images/chassis/2026-chassis-cad.png" width="2000" height="1615" alt="CAD model of the 2026 tube spaceframe chassis, with frame members color-coded in pink, green, teal, and yellow" loading="lazy" />
+      <figcaption><span class="fig-number">Fig. 01</span> CAD model of the 2026 spaceframe.</figcaption>
+    </figure>
+  </div>
+
+  <div class="content-section">
+    <div class="section-header">
+      <h2>The 2025 Chassis</h2>
+      <span class="rev-tag rev-tag--legacy">2025 &middot; Previous Car</span>
+    </div>
+
+    <dl class="spec-sheet">
+      <div><dt>Frame Type</dt><dd>Spaceframe</dd></div>
+      <div><dt>Material</dt><dd>4130 Alloy Steel</dd></div>
+      <div><dt>Frame Mass</dt><dd>100.4 lb</dd></div>
+      <!-- <div><dt>Torsional Stiffness</dt><dd>[TBD]</dd></div> -->
+    </dl>
+
+    <!-- <p>[How the 2025 frame was built, and what the team learned from it.]</p> -->
+
+    <figure class="media-plate">
+      <img src="../images/chassis/2025-chassis-cad.png" width="2000" height="1548" alt="CAD model of the 2025 tube spaceframe chassis, with frame members color-coded in yellow, teal, purple, gray, and red" loading="lazy" />
+      <figcaption><span class="fig-number">Fig. 02</span> CAD model of the 2025 spaceframe.</figcaption>
+    </figure>
+  </div>
+
   <div class="placeholder-body">
-    <p>This page is under construction. Check back soon for details on the Chassis subteam.</p>
     <a class="back-link" href="../index.html#subteams">&larr; Back to Subteams</a>
   </div>
 
@@ -46,6 +97,7 @@
     &copy; <span id="year"></span> Clarkson Formula Electric Knights &mdash; Clarkson University
   </footer>
 
+  <script src="../script.js"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
