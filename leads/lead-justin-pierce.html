@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Justin Pierce &mdash; Clarkson Formula Electric Knights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="icon" type="image/png" href="../images/CFEK_LOGO_Transparent.png" />
+</head>
+<body>
+  <header class="site-header solid">
+    <a href="../index.html" class="logo"><img src="../images/CFEK_LOGO_Transparent.png" alt="CFEK logo" class="logo-icon" /> Clarkson Formula Electric Knights</a>
+
+    <!-- Phone-only menu toggle; a <details> so the menu opens with no
+         JavaScript. See index.html for the full note. -->
+    <details class="nav-menu">
+      <summary class="nav-menu-button" aria-label="Menu">
+        <span class="nav-menu-bars" aria-hidden="true"></span>
+      </summary>
+    </details>
+
+    <nav>
+      <a href="../index.html#our-car">Our Car</a>
+      <a href="../index.html#subteams">Subteams</a>
+      <a href="../index.html#leadership">Leadership</a>
+      <a href="../index.html#sponsors">Sponsors</a>
+      <a href="../index.html#contact">Contact Us</a>
+      <a class="nav-tool" href="../telemetry/index.html" title="Telemetry viewer"><svg class="nav-tool-icon" viewBox="0 0 16 12" aria-hidden="true"><polyline points="1,8 4,8 6,3 9,10 11,6 15,6"/></svg><span class="nav-tool-label">Telemetry</span></a>
+    </nav>
+  </header>
+
+  <section class="subteam-hero">
+    <span class="hero-tag">ADV</span>
+    <h1>Justin Pierce</h1>
+    <p>Faculty Advisor.</p>
+  </section>
+
+  <div class="lead-layout">
+    <figure class="media-plate">
+      <div class="lead-portrait-placeholder">Photo Pending</div>
+      <figcaption><span class="fig-number">Fig. 01</span> Portrait pending &mdash; Justin Pierce, faculty advisor.</figcaption>
+    </figure>
+
+    <div class="lead-bio">
+      <h2>About</h2>
+      <p>Justin Pierce is the team's faculty advisor.</p>
+      <a class="cta-link" href="../index.html#leadership">&larr; Back to Leadership</a>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    &copy; <span id="year"></span> Clarkson Formula Electric Knights &mdash; Clarkson University
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
