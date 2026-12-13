@@ -1602,21 +1602,29 @@ a {
   outline-offset: 3px;
 }
 
-/* Rotatable CAD figure (<model-viewer>, used on the chassis page). Sized to
-   the CAD render's own 2000x1615 frame, with the render's white field behind
-   it, so the poster and the live model line up with no jump when it swaps.
-   The poster image is a slotted <img>: it is also the plain fallback that
-   shows if the viewer script never loads. */
+/* Rotatable CAD figure (<model-viewer>, used on the chassis page), on the CAD
+   render's white field. 4:3 on phones; on wider screens a 3:2 band, so a
+   long chassis fills the width without the box taking over a laptop screen's
+   height. The camera distance is refit to the box's shape by the chassis
+   page's script, so the frame fills it at every size. The poster image is a
+   slotted <img>: it is also the plain fallback that shows if the viewer
+   script never loads. */
 .cad-viewer {
   display: block;
   width: 100%;
   /* model-viewer's own default is a fixed 150px height, which would beat
      aspect-ratio; `auto` hands the height back to it. */
   height: auto;
-  aspect-ratio: 2000 / 1615;
+  aspect-ratio: 4 / 3;
   background-color: #ffffff;
   --poster-color: #ffffff;
   cursor: grab;
+}
+
+@media (min-width: 720px) {
+  .cad-viewer {
+    aspect-ratio: 3 / 2;
+  }
 }
 
 .cad-viewer:active {

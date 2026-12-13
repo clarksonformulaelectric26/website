@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../styles.css?v=cad2" />
   <link rel="icon" type="image/png" href="../images/CFEK_LOGO_Transparent.png" />
   <!-- Google's <model-viewer> for the rotatable CAD figures. If it fails to load,
        each figure's poster image still shows as a plain picture. -->
@@ -74,8 +74,8 @@
         src="../models/chassis/2026-chassis.glb"
         alt="Rotatable 3D model of the 2026 tube spaceframe chassis, with frame members color-coded in pink, green, teal, and yellow"
         loading="lazy" reveal="auto"
-        camera-controls touch-action="pan-y"
-        camera-orbit="84deg 75deg 5m" min-camera-orbit="auto auto 1.5m" max-camera-orbit="auto auto 9m"
+        camera-controls touch-action="pan-y" field-of-view="18deg"
+        camera-orbit="84deg 75deg 5m" min-camera-orbit="auto auto 1.5m" max-camera-orbit="auto auto 20m"
         auto-rotate auto-rotate-delay="2000" rotation-per-second="18deg"
         environment-image="neutral" tone-mapping="neutral" shadow-intensity="1" exposure="0.85"
         interaction-prompt="none">
@@ -106,8 +106,8 @@
         src="../models/chassis/2025-chassis.glb"
         alt="Rotatable 3D model of the 2025 tube spaceframe chassis, with frame members color-coded in yellow, teal, purple, gray, and red"
         loading="lazy" reveal="auto"
-        camera-controls touch-action="pan-y"
-        camera-orbit="22deg 55deg 5m" min-camera-orbit="auto auto 1.5m" max-camera-orbit="auto auto 9m"
+        camera-controls touch-action="pan-y" field-of-view="18deg"
+        camera-orbit="22deg 55deg 5m" min-camera-orbit="auto auto 1.5m" max-camera-orbit="auto auto 20m"
         auto-rotate auto-rotate-delay="2000" rotation-per-second="18deg"
         environment-image="neutral" tone-mapping="neutral" shadow-intensity="1" exposure="0.85"
         interaction-prompt="none">
@@ -129,9 +129,6 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // A plain mouse wheel over a 3D model keeps scrolling the page instead of
-    // zooming the model; Ctrl + wheel (and a trackpad pinch, which arrives as
-    // Ctrl + wheel) still zooms. Caught on the host before the viewer sees it.
     // SolidWorks writes its appearance colors as sRGB values, but glTF reads
     // them as linear, so they render washed out; convert them back on load.
     // Its plain colors are also exported very glossy, which whitens them under
@@ -140,7 +137,32 @@
       return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
     }
 
+    // Camera distance that makes the chassis fill the box, from the box's
+    // current shape: far enough that the frame's full length fits the width
+    // (it spins through a side view) and its height fits the height, plus a
+    // margin for the near end looming larger in perspective. The narrow 18deg
+    // lens, seen from farther back, keeps that perspective mild, closer to the
+    // flat CAD renders. Keeps whatever angle the camera is at; only the
+    // distance changes. The aim point sits a little below the frame's center:
+    // looking slightly down, the frame otherwise rides low in the box.
+    var HALF_FOV = Math.tan((18 / 2) * Math.PI / 180); // matches field-of-view="18deg"
+    function fitCamera(viewer) {
+      var box = viewer.getBoundingClientRect();
+      if (!viewer.loaded || !box.width || !box.height) return;
+      var size = viewer.getDimensions();
+      var center = viewer.getBoundingBoxCenter();
+      var length = Math.max(size.x, size.z);
+      var aspect = box.width / box.height;
+      var radius = Math.max(length * 0.56 / (HALF_FOV * aspect), size.y * 0.62 / HALF_FOV) + length * 0.15;
+      var orbit = viewer.getCameraOrbit();
+      viewer.cameraTarget = center.x + "m " + (center.y - size.y * 0.1) + "m " + center.z + "m";
+      viewer.cameraOrbit = orbit.theta + "rad " + orbit.phi + "rad " + radius.toFixed(2) + "m";
+    }
+
     document.querySelectorAll("model-viewer").forEach(function (viewer) {
+      // A plain mouse wheel over a model keeps scrolling the page instead of
+      // zooming it; Ctrl + wheel (and a trackpad pinch, which arrives as
+      // Ctrl + wheel) still zooms. Caught on the host before the viewer sees it.
       viewer.addEventListener("wheel", function (e) {
         if (!e.ctrlKey) e.stopPropagation();
       }, { capture: true });
@@ -152,7 +174,13 @@
           pbr.setBaseColorFactor([srgbToLinear(f[0]), srgbToLinear(f[1]), srgbToLinear(f[2]), f[3]]);
           if (pbr.metallicFactor < 0.5) pbr.setRoughnessFactor(Math.max(pbr.roughnessFactor, 0.55));
         });
+        fitCamera(viewer);
+        viewer.jumpCameraToGoal();
       });
+
+      if (window.ResizeObserver) {
+        new ResizeObserver(function () { fitCamera(viewer); }).observe(viewer);
+      }
     });
   </script>
 </body>
