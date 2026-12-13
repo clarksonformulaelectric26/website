@@ -1602,6 +1602,39 @@ a {
   outline-offset: 3px;
 }
 
+/* Rotatable CAD figure (<model-viewer>, used on the chassis page). Sized to
+   the CAD render's own 2000x1615 frame, with the render's white field behind
+   it, so the poster and the live model line up with no jump when it swaps.
+   The poster image is a slotted <img>: it is also the plain fallback that
+   shows if the viewer script never loads. */
+.cad-viewer {
+  display: block;
+  width: 100%;
+  /* model-viewer's own default is a fixed 150px height, which would beat
+     aspect-ratio; `auto` hands the height back to it. */
+  height: auto;
+  aspect-ratio: 2000 / 1615;
+  background-color: #ffffff;
+  --poster-color: #ffffff;
+  cursor: grab;
+}
+
+.cad-viewer:active {
+  cursor: grabbing;
+}
+
+.cad-viewer:focus-visible {
+  outline: 2px solid var(--clarkson-gold);
+  outline-offset: 3px;
+}
+
+.cad-viewer-poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .media-plate--crop img {
   aspect-ratio: 16 / 9;
   object-fit: cover;
@@ -1623,6 +1656,12 @@ a {
 .subteam-hero-image.crop-mid,
 .media-plate--crop img.crop-mid {
   object-position: center 47%;
+}
+
+/* For a tall photo whose subject sits near the bottom of the frame, e.g. the
+   Car 37 shot on the History page. */
+.media-plate--crop img.crop-low {
+  object-position: center 88%;
 }
 
 .media-plate figcaption {

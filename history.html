@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>History &mdash; Clarkson Formula Electric Knights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/png" href="images/CFEK_LOGO_Transparent.png" />
+</head>
+<body>
+  <header class="site-header solid">
+    <a href="index.html" class="logo"><img src="images/CFEK_LOGO_Transparent.png" alt="CFEK logo" class="logo-icon" /> Clarkson Formula Electric Knights</a>
+
+    <!-- Phone-only menu toggle; a <details> so the menu opens with no
+         JavaScript. See index.html for the full note. -->
+    <details class="nav-menu">
+      <summary class="nav-menu-button" aria-label="Menu">
+        <span class="nav-menu-bars" aria-hidden="true"></span>
+      </summary>
+    </details>
+
+    <nav>
+      <a href="index.html#our-car">Our Car</a>
+      <a href="index.html#subteams">Subteams</a>
+      <a href="index.html#leadership">Leadership</a>
+      <a href="index.html#sponsors">Sponsors</a>
+      <a href="history.html" aria-current="page">History</a>
+      <a href="index.html#contact">Contact Us</a>
+      <a class="nav-tool" href="telemetry/index.html" title="Telemetry viewer"><svg class="nav-tool-icon" viewBox="0 0 16 12" aria-hidden="true"><polyline points="1,8 4,8 6,3 9,10 11,6 15,6"/></svg><span class="nav-tool-label">Telemetry</span></a>
+    </nav>
+  </header>
+
+  <!-- Only team-confirmed facts go on this page (see docs/SUBTEAM_PAGE_TEMPLATE.md:
+       never invent facts or achievements). Sections still to write are kept in hidden
+       comments below; fill each in with real history and un-comment it. -->
+  <section class="subteam-hero">
+    <span class="hero-tag">History</span>
+    <h1>Our History</h1>
+    <p>How the Clarkson Formula Electric Knights got here.</p>
+  </section>
+
+  <div class="content-section">
+    <p>We are a student team at Clarkson University in Potsdam, NY, designing and building an
+      electric formula-style race car.</p>
+  </div>
+
+  <!--
+  <div class="content-section">
+    <div class="section-header">
+      <h2>How It Started</h2>
+      <span class="rev-tag rev-tag--legacy">[Year] &middot; Founded</span>
+    </div>
+    <p>[When and how the team was founded, who started it, and why.]</p>
+  </div>
+  -->
+
+  <div class="content-section">
+    <div class="section-header">
+      <h2>Car 100</h2>
+      <span class="rev-tag rev-tag--legacy">Earliest Car</span>
+    </div>
+    <p>Car 100 is the earliest car in the team's line, built before Car 259 and Car 37.</p>
+    <!-- <p>[When Car 100 was built, what it was like, and what the team learned from it.]</p> -->
+  </div>
+
+  <div class="content-section">
+    <div class="section-header">
+      <h2>Car 259 &ldquo;Simone&rdquo;</h2>
+      <span class="rev-tag rev-tag--legacy">Earlier Car</span>
+    </div>
+    <p>Car 259, nicknamed Simone, followed Car 100 and came before Car 37.</p>
+    <!-- <p>[When Car 259 was built, what changed from Car 100, and what the team learned.]</p> -->
+  </div>
+
+  <div class="content-section">
+    <div class="section-header">
+      <h2>Car 37 &ldquo;Betsy&rdquo;</h2>
+      <span class="rev-tag rev-tag--legacy">First Competition Car</span>
+    </div>
+    <p>Car 37, nicknamed Betsy, came after Car 100 and Car 259, and it is the first car we have brought to Formula
+      SAE Electric competition. Every subteam on the team has worked on it.</p>
+    <p>It has not been retired. Car 37 is now the team's testing platform: a vehicle we can
+      instrument, run, and measure, and the data from it feeds directly into the design of the
+      next car.</p>
+    <!-- <p>[Competition results and milestones for Car 37.]</p> -->
+    <figure class="media-plate media-plate--crop">
+      <img class="crop-low" src="images/formulacarglamourshot.png" width="1899" height="2532" alt="The team's dark green formula car, number 37, parked on a brick plaza outside a Clarkson University building with the Golden Knight logo in the windows behind it" loading="lazy" />
+    </figure>
+  </div>
+
+  <div class="content-section">
+    <div class="section-header">
+      <h2>Car 14</h2>
+      <span class="rev-tag rev-tag--current">2026 &middot; In Development</span>
+    </div>
+    <p>Car 14 is the team's 2026 car, now in development and building on what Car 37 has taught
+      us. See the
+      <a href="index.html#subteams">subteam pages</a> for where each part of it stands.</p>
+  </div>
+
+  <div class="placeholder-body">
+    <a class="back-link" href="index.html">&larr; Back to Home</a>
+  </div>
+
+  <footer class="site-footer">
+    &copy; <span id="year"></span> Clarkson Formula Electric Knights &mdash; Clarkson University
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

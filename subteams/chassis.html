@@ -9,6 +9,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
   <link rel="icon" type="image/png" href="../images/CFEK_LOGO_Transparent.png" />
+  <!-- Google's <model-viewer> for the rotatable CAD figures. If it fails to load,
+       each figure's poster image still shows as a plain picture. -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 </head>
 <body>
   <header class="site-header solid">
@@ -27,6 +30,7 @@
       <a href="../index.html#subteams">Subteams</a>
       <a href="../index.html#leadership">Leadership</a>
       <a href="../index.html#sponsors">Sponsors</a>
+      <a href="../history.html">History</a>
       <a href="../index.html#contact">Contact Us</a>
       <a class="nav-tool" href="../telemetry/index.html" title="Telemetry viewer"><svg class="nav-tool-icon" viewBox="0 0 16 12" aria-hidden="true"><polyline points="1,8 4,8 6,3 9,10 11,6 15,6"/></svg><span class="nav-tool-label">Telemetry</span></a>
     </nav>
@@ -62,9 +66,22 @@
 
     <!-- <p>[What the team is focused on right now for the 2026 chassis.]</p> -->
 
+    <!-- Rotatable 3D model, exported from SolidWorks as glTF. It loads once scrolled near,
+         showing the CAD render as its poster until then; camera-orbit matches the
+         render's view (from the camera saved in the file). -->
     <figure class="media-plate">
-      <img src="../images/chassis/2026-chassis-cad.png" width="2000" height="1615" alt="CAD model of the 2026 tube spaceframe chassis, with frame members color-coded in pink, green, teal, and yellow" loading="lazy" />
-      <figcaption><span class="fig-number">Fig. 01</span> CAD model of the 2026 spaceframe.</figcaption>
+      <model-viewer class="cad-viewer"
+        src="../models/chassis/2026-chassis.glb"
+        alt="Rotatable 3D model of the 2026 tube spaceframe chassis, with frame members color-coded in pink, green, teal, and yellow"
+        loading="lazy" reveal="auto"
+        camera-controls touch-action="pan-y"
+        camera-orbit="84deg 75deg 5m" min-camera-orbit="auto auto 1.5m" max-camera-orbit="auto auto 9m"
+        auto-rotate auto-rotate-delay="2000" rotation-per-second="18deg"
+        environment-image="neutral" tone-mapping="neutral" shadow-intensity="1" exposure="0.85"
+        interaction-prompt="none">
+        <img slot="poster" class="cad-viewer-poster" src="../images/chassis/2026-chassis-cad.png" width="2000" height="1615" alt="CAD model of the 2026 tube spaceframe chassis, with frame members color-coded in pink, green, teal, and yellow" />
+      </model-viewer>
+      <figcaption><span class="fig-number">Fig. 01</span> 3D model of the 2026 spaceframe &mdash; drag to rotate; pinch or Ctrl + scroll to zoom.</figcaption>
     </figure>
   </div>
 
@@ -83,9 +100,20 @@
 
     <!-- <p>[How the 2025 frame was built, and what the team learned from it.]</p> -->
 
+    <!-- Same pattern as Fig. 01. This file's saved camera is not the render's view, so camera-orbit was matched to the render by eye. -->
     <figure class="media-plate">
-      <img src="../images/chassis/2025-chassis-cad.png" width="2000" height="1548" alt="CAD model of the 2025 tube spaceframe chassis, with frame members color-coded in yellow, teal, purple, gray, and red" loading="lazy" />
-      <figcaption><span class="fig-number">Fig. 02</span> CAD model of the 2025 spaceframe.</figcaption>
+      <model-viewer class="cad-viewer"
+        src="../models/chassis/2025-chassis.glb"
+        alt="Rotatable 3D model of the 2025 tube spaceframe chassis, with frame members color-coded in yellow, teal, purple, gray, and red"
+        loading="lazy" reveal="auto"
+        camera-controls touch-action="pan-y"
+        camera-orbit="22deg 55deg 5m" min-camera-orbit="auto auto 1.5m" max-camera-orbit="auto auto 9m"
+        auto-rotate auto-rotate-delay="2000" rotation-per-second="18deg"
+        environment-image="neutral" tone-mapping="neutral" shadow-intensity="1" exposure="0.85"
+        interaction-prompt="none">
+        <img slot="poster" class="cad-viewer-poster" src="../images/chassis/2025-chassis-cad.png" width="2000" height="1548" alt="CAD model of the 2025 tube spaceframe chassis, with frame members color-coded in yellow, teal, purple, gray, and red" />
+      </model-viewer>
+      <figcaption><span class="fig-number">Fig. 02</span> 3D model of the 2025 spaceframe &mdash; drag to rotate; pinch or Ctrl + scroll to zoom.</figcaption>
     </figure>
   </div>
 
@@ -100,6 +128,32 @@
   <script src="../script.js"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // A plain mouse wheel over a 3D model keeps scrolling the page instead of
+    // zooming the model; Ctrl + wheel (and a trackpad pinch, which arrives as
+    // Ctrl + wheel) still zooms. Caught on the host before the viewer sees it.
+    // SolidWorks writes its appearance colors as sRGB values, but glTF reads
+    // them as linear, so they render washed out; convert them back on load.
+    // Its plain colors are also exported very glossy, which whitens them under
+    // the viewer's lighting, so they get a satin finish instead.
+    function srgbToLinear(c) {
+      return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    }
+
+    document.querySelectorAll("model-viewer").forEach(function (viewer) {
+      viewer.addEventListener("wheel", function (e) {
+        if (!e.ctrlKey) e.stopPropagation();
+      }, { capture: true });
+
+      viewer.addEventListener("load", function () {
+        viewer.model.materials.forEach(function (material) {
+          var pbr = material.pbrMetallicRoughness;
+          var f = pbr.baseColorFactor;
+          pbr.setBaseColorFactor([srgbToLinear(f[0]), srgbToLinear(f[1]), srgbToLinear(f[2]), f[3]]);
+          if (pbr.metallicFactor < 0.5) pbr.setRoughnessFactor(Math.max(pbr.roughnessFactor, 0.55));
+        });
+      });
+    });
   </script>
 </body>
 </html>
